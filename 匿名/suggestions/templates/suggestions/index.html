@@ -1,0 +1,30 @@
+{% extends "suggestions/base.html" %}
+
+{% block content %}
+<div class="card text-center">
+    <h1>匿名建议提交系统</h1>
+    <p>扫描下方二维码提交您的建议（完全匿名）</p>
+
+    <div style="margin: 30px 0;">
+        <img src="data:image/png;base64,{{ qr_code }}" 
+             alt="提交建议二维码" 
+             style="max-width: 300px; width: 100%;">
+    </div>
+
+    <p><small>或访问链接: <code>{{ submit_url }}</code></small></p>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'admin_login' %}" class="btn">管理员入口</a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>使用说明：</h3>
+    <ul>
+        <li>使用手机扫描二维码进入建议提交页面</li>
+        <li>所有提交均为完全匿名，不记录任何个人信息</li>
+        <li>建议内容将严格保密，仅管理员可见</li>
+        <li>可提交改进建议、问题反馈、表扬等内容</li>
+    </ul>
+</div>
+{% endblock %} 
